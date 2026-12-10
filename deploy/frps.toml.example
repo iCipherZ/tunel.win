@@ -1,0 +1,26 @@
+# frp server config. scripts/gen-secrets.js fills in the placeholders and writes it to /etc/tunnel-admin/frps.toml.
+bindAddr = "0.0.0.0"
+bindPort = 7000                      # frp control port: clients connect here (open it in your firewall)
+proxyBindAddr = "127.0.0.1"          # keep on loopback: public TCP ports are opened by the tunnel-admin gateway only
+vhostHTTPPort = 8795                 # website traffic from Caddy
+subDomainHost = "example.com"
+
+transport.tls.force = true
+transport.maxPoolCount = 20
+maxPortsPerClient = 0
+# Private frp ports for public TCP tunnels = public port + 10000
+allowPorts = [{ start = 40000, end = 40999 }]
+log.to = "console"
+log.level = "info"
+
+webServer.addr = "127.0.0.1"
+webServer.port = 7500
+webServer.user = "frps"
+webServer.password = "CHANGE_ME_DASH_PASSWORD"
+
+# Every login and every new proxy is approved by the panel (this is what stops clients opening arbitrary ports)
+[[httpPlugins]]
+name = "tunnel-admin"
+addr = "127.0.0.1:8796"
+path = "/internal/hook/CHANGE_ME_HOOK_SECRET"
+ops = ["Login", "NewProxy"]

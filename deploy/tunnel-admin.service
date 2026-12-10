@@ -1,0 +1,23 @@
+[Unit]
+Description=Tunnel admin panel and public TCP gateway
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=tunnel-admin
+StateDirectoryMode=0700
+LoadCredential=secrets.json:/etc/tunnel-admin/secrets.json
+Environment=TUNNEL_DOMAIN=example.com
+#Environment=TUNNEL_LEGACY_DOMAIN=old.example.org
+#Environment=TUNNEL_PUBLIC_PORTS=30000-30999
+ExecStart=/usr/bin/node /opt/tunnel-admin/server.js
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

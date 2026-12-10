@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.env
+.env.*
+secrets.json
+frps.toml
+data.json
+*.db
+.DS_Store

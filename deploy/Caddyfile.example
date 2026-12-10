@@ -1,0 +1,42 @@
+# Replace example.com with your domain. Caddy obtains certificates automatically.
+{
+	on_demand_tls {
+		# Only issue certificates for hostnames that exist as tunnels in the panel
+		ask http://127.0.0.1:8796/internal/ask
+	}
+}
+
+# Panel
+example.com {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		X-Robots-Tag "noindex, nofollow, noarchive"
+	}
+	redir / /admin 302
+	handle /admin* {
+		reverse_proxy 127.0.0.1:8796
+	}
+	handle {
+		respond "Not found" 404
+	}
+}
+
+# Tunnelled websites: <name>.example.com
+*.example.com {
+	tls {
+		on_demand
+	}
+	reverse_proxy 127.0.0.1:8795
+}
+
+# Optional: customer domains pointed at example.com with a CNAME
+https:// {
+	tls {
+		on_demand
+	}
+	reverse_proxy 127.0.0.1:8795
+}

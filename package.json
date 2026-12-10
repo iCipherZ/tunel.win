@@ -1,0 +1,15 @@
+{
+  "name": "tunel",
+  "version": "1.0.0",
+  "description": "Self-hosted tunnel manager for teams: share local websites, SSH and databases through one public server. Admin panel and public TCP gateway for frp.",
+  "license": "Apache-2.0",
+  "private": false,
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js && node --check scripts/gen-secrets.js && sh -n install.sh && sh -n connect.sh",
+    "gen-secrets": "node scripts/gen-secrets.js"
+  },
+  "keywords": ["tunnel", "frp", "ngrok-alternative", "self-hosted", "reverse-proxy", "ssh", "localhost"]
+}
